@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --plum-dark: #362433;
+            --plum-mid: #472F43;
+            --mauve: #70496A;
+            --mauve-light: #875A80;
+            --parchment: #F4E9E1;
+            --parchment-ink: #3B2435;
+            --champagne: #E6C7B2;
+            --rose-gold: #F3D9CA;
+            --blush: #E8B4BC;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 20% 15%, #52364D 0%, var(--plum-mid) 42%, var(--plum-dark) 100%);
+            color: #FAF3EE;
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7-4.5-9.5-9C.6 8.3 2.7 4 7 4c2.1 0 3.9 1.1 5 2.8C13.1 5.1 14.9 4 17 4c4.3 0 6.4 4.3 4.5 8-2.5 4.5-9.5 9-9.5 9z' fill='%23F2A7B8' stroke='%23362433' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='8.2' r='1.3' fill='%23FFFFFF' fill-opacity='0.75'/%3E%3C/svg%3E") 11 11, auto;
+        }
+
+        a,
+        button,
+        label[for],
+        input[type="range"],
+        .cutout-word,
+        .letter-polaroid-img {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7-4.5-9.5-9C.6 8.3 2.7 4 7 4c2.1 0 3.9 1.1 5 2.8C13.1 5.1 14.9 4 17 4c4.3 0 6.4 4.3 4.5 8-2.5 4.5-9.5 9-9.5 9z' fill='%23E87C98' stroke='%23FAF3EE' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='8.2' r='1.3' fill='%23FFFFFF' fill-opacity='0.85'/%3E%3C/svg%3E") 12 12, pointer !important;
+        }
+
+        textarea,
+        input[type="text"],
+        input[type="password"] {
+            cursor: text;
+        }
+
+        .font-serif-display {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Subtle paper grain overlay */
+        .paper-grain::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.045;
+            background-image: radial-gradient(var(--parchment) 0.7px, transparent 0.7px);
+            background-size: 14px 14px;
+        }
+
+        /* Floating hearts canvas across all 3 stages */
+        #hearts-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .stage-layer {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Antique-mauve folded envelope card */
+        .envelope-card {
+            background: linear-gradient(145deg, #7A5074 0%, var(--mauve) 55%, #5D3B58 100%);
+            border: 1px solid rgba(230, 199, 178, 0.35);
+            box-shadow:
+                0 24px 55px rgba(20, 11, 19, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 92px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(54, 36, 51, 0.2) 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-bottom: 1px solid rgba(230, 199, 178, 0.25);
+            pointer-events: none;
+        }
+
+        /* Enhanced Countdown Lock Screen */
+        .countdown-envelope {
+            box-shadow:
+                0 30px 80px rgba(14, 7, 13, 0.68),
+                0 0 60px rgba(230, 199, 178, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        .countdown-inner-border {
+            position: absolute;
+            inset: 12px;
+            border-radius: 0.9rem;
+            border: 1px solid rgba(230, 199, 178, 0.22);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .wax-seal-badge {
+            position: absolute;
+            top: 72px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            width: 52px;
+            height: 52px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 32% 28%, #C45D78 0%, #993956 58%, #6D233A 100%);
+            border: 2px solid rgba(243, 217, 202, 0.48);
+            box-shadow:
+                0 8px 22px rgba(20, 8, 16, 0.6),
+                0 0 0 4px rgba(153, 57, 86, 0.2),
+                inset 0 2px 4px rgba(255, 255, 255, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: sealPulse 3.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sealPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 8px 22px rgba(20, 8, 16, 0.6), 0 0 0 4px rgba(232, 180, 188, 0.14), inset 0 2px 4px rgba(255, 255, 255, 0.28);
+            }
+
+            50% {
+                box-shadow: 0 10px 26px rgba(20, 8, 16, 0.68), 0 0 0 10px rgba(232, 180, 188, 0.08), inset 0 2px 4px rgba(255, 255, 255, 0.34);
+            }
+        }
+
+        .countdown-orb {
+            position: absolute;
+            border-radius: 999px;
+            filter: blur(70px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .countdown-orb-1 {
+            width: 340px;
+            height: 340px;
+            top: 8%;
+            left: 10%;
+            background: rgba(232, 180, 188, 0.16);
+            animation: orbDrift 11s ease-in-out infinite;
+        }
+
+        .countdown-orb-2 {
+            width: 380px;
+            height: 380px;
+            bottom: 8%;
+            right: 8%;
+            background: rgba(230, 199, 178, 0.14);
+            animation: orbDrift 14s ease-in-out infinite reverse;
+        }
+
+        @keyframes orbDrift {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(18px, -22px) scale(1.06);
+            }
+        }
+
+        .cd-star {
+            position: absolute;
+            border-radius: 999px;
+            background: #F3D9CA;
+            pointer-events: none;
+            animation: twinkle var(--dur, 3.6s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.18;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: scale(1.35);
+            }
+        }
+
+        .countdown-tile {
+            position: relative;
+            background: linear-gradient(165deg, rgba(66, 42, 62, 0.82) 0%, rgba(42, 26, 40, 0.88) 100%);
+            border: 1px solid rgba(230, 199, 178, 0.3);
+            box-shadow:
+                0 10px 24px rgba(18, 9, 17, 0.38),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .countdown-tile:hover {
+            transform: translateY(-2px);
+            border-color: rgba(243, 217, 202, 0.55);
+        }
+
+        .countdown-tile-sec {
+            border-color: rgba(232, 180, 188, 0.52);
+            box-shadow:
+                0 10px 24px rgba(18, 9, 17, 0.42),
+                0 0 18px rgba(232, 180, 188, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        /* Magazine cutout / ransom-note title */
+        .cutout-word {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            user-select: none;
+            cursor: pointer;
+        }
+
+        .cutout-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.28rem 0.62rem;
+            font-weight: 700;
+            line-height: 1.05;
+            border-radius: 3px;
+            box-shadow: 0 5px 12px rgba(20, 10, 19, 0.4);
+            border: 1px solid rgba(54, 36, 51, 0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .cutout-letter:hover {
+            transform: scale(1.08) rotate(0deg) !important;
+        }
+
+        .cl-parchment {
+            background: var(--parchment);
+            color: var(--plum-dark);
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .cl-champagne {
+            background: var(--champagne);
+            color: var(--plum-dark);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .cl-plum {
+            background: #2C1D2A;
+            color: var(--parchment);
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+        }
+
+        .cl-mauve {
+            background: #8F6489;
+            color: #FFF9F5;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.15em;
+        }
+
+        /* Warm parchment note boxes */
+        .parchment-note {
+            background: var(--parchment);
+            color: var(--parchment-ink);
+            border: 1px solid rgba(112, 73, 106, 0.28);
+            box-shadow: 0 10px 24px rgba(20, 10, 19, 0.26);
+        }
+
+        /* Tilted Polaroid Frame */
+        .polaroid-frame {
+            background: #FAF3EE;
+            padding: 14px 14px 18px 14px;
+            border-radius: 6px;
+            box-shadow: 0 18px 40px rgba(18, 9, 17, 0.5);
+            transform: rotate(-2.5deg);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .polaroid-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+            box-shadow: 0 22px 48px rgba(18, 9, 17, 0.62);
+        }
+
+        /* Vintage Lace-Doily Heart Frame */
+        .doily-wrapper {
+            position: relative;
+            width: 356px;
+            max-width: 100%;
+            aspect-ratio: 300 / 282;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 16px 32px rgba(18, 9, 17, 0.5));
+            transform: rotate(2deg);
+            transition: transform 0.35s ease;
+        }
+
+        .doily-wrapper:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .doily-heart-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Animations */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20%,
+            60% {
+                transform: translateX(-7px);
+            }
+
+            40%,
+            80% {
+                transform: translateX(7px);
+            }
+        }
+
+        .shake {
+            animation: shake 0.38s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.55s ease forwards;
+        }
+
+        .wax-btn {
+            background: linear-gradient(135deg, var(--rose-gold) 0%, var(--champagne) 100%);
+            color: var(--plum-dark);
+            box-shadow: 0 8px 20px rgba(230, 199, 178, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .wax-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.04);
+            box-shadow: 0 12px 24px rgba(230, 199, 178, 0.38);
+        }
+
+        .wax-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Our Song compact player */
+        .song-player-card {
+            background: linear-gradient(145deg, rgba(112, 73, 106, 0.52) 0%, rgba(54, 36, 51, 0.78) 100%);
+            border: 1px solid rgba(230, 199, 178, 0.32);
+            box-shadow:
+                0 14px 34px rgba(20, 10, 19, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .song-disc {
+            background: radial-gradient(circle at center, #362433 0%, #362433 22%, #E6C7B2 24%, #8F6489 27%, #2C1D2A 55%, #52364D 80%, #2C1D2A 100%);
+            box-shadow: 0 6px 16px rgba(18, 9, 17, 0.5), inset 0 0 0 1px rgba(243, 217, 202, 0.25);
+        }
+
+        @keyframes spinSlow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .song-player-card.is-playing .song-disc {
+            animation: spinSlow 6s linear infinite;
+        }
+
+        .song-progress {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(244, 233, 225, 0.22);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .song-progress::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 999px;
+            background: var(--rose-gold);
+            box-shadow: 0 0 0 2px rgba(54, 36, 51, 0.7);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .song-progress::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .song-progress::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            border: none;
+            border-radius: 999px;
+            background: var(--rose-gold);
+            box-shadow: 0 0 0 2px rgba(54, 36, 51, 0.7);
+            cursor: pointer;
+        }
+
+        .fest-polaroid-right {
+            transform: rotate(2.2deg);
+        }
+
+        .fest-polaroid-right:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .letter-polaroid-img {
+            object-fit: contain;
+            background: #F4E9E1;
+            cursor: zoom-in;
+        }
+
+        /* Interactive Graduation Gift Box */
+        .gift-stage {
+            position: relative;
+            width: 100%;
+            max-width: 30rem;
+            margin: 0 auto;
+        }
+
+        .gift-wrap-card {
+            position: relative;
+            background: linear-gradient(145deg, #6E3E66 0%, #4E2B48 52%, #391E35 100%);
+            border: 1.5px solid rgba(230, 199, 178, 0.55);
+            border-radius: 1.25rem;
+            box-shadow:
+                0 24px 60px rgba(16, 8, 15, 0.62),
+                0 0 36px rgba(230, 199, 178, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            overflow: hidden;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .gift-wrap-card:hover {
+            transform: translateY(-4px) scale(1.015);
+            box-shadow:
+                0 28px 66px rgba(16, 8, 15, 0.7),
+                0 0 48px rgba(230, 199, 178, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        /* Subtle polka shimmer wrapping paper pattern */
+        .gift-wrap-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-image: radial-gradient(#F3D9CA 1.4px, transparent 1.4px);
+            background-size: 22px 22px;
+            pointer-events: none;
+        }
+
+        .gift-ribbon-v {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 38px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #C9A089 0%, #F3D9CA 38%, #E6C7B2 62%, #B88B74 100%);
+            box-shadow: 0 0 16px rgba(20, 10, 19, 0.45);
+            pointer-events: none;
+        }
+
+        .gift-ribbon-h {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 46%;
+            height: 36px;
+            transform: translateY(-50%);
+            background: linear-gradient(180deg, #C9A089 0%, #F3D9CA 38%, #E6C7B2 62%, #B88B74 100%);
+            box-shadow: 0 0 16px rgba(20, 10, 19, 0.45);
+            pointer-events: none;
+        }
+
+        @keyframes bowFloat {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -54%) scale(1.06);
+            }
+        }
+
+        .gift-bow {
+            position: absolute;
+            top: 46%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            animation: bowFloat 2.4s ease-in-out infinite;
+            filter: drop-shadow(0 8px 14px rgba(18, 8, 17, 0.55));
+            pointer-events: none;
+        }
+
+        @keyframes giftShakeOut {
+            0% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+
+            25% {
+                transform: scale(1.04) rotate(-2.5deg);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.06) rotate(2.5deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.18) translateY(-28px);
+                opacity: 0;
+            }
+        }
+
+        .gift-wrap-card.is-unwrapping {
+            animation: giftShakeOut 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes giftSurpriseIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.78) translateY(22px) rotate(-3deg);
+            }
+
+            65% {
+                opacity: 1;
+                transform: scale(1.03) translateY(-4px) rotate(0.4deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0) rotate(-0.8deg);
+            }
+        }
+
+        .gift-revealed {
+            animation: giftSurpriseIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .gift-confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 90;
+            animation: confettiFall 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Softly blended hero background artwork wrapper */
+        .stage3-hero-art-wrap {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body class="paper-grain antialiased selection:bg-[#E6C7B2] selection:text-[#362433]">
+
+    <!-- Full-Viewport Translucent Blush Floating Hearts Canvas -->
+    <canvas id="hearts-canvas"></canvas>
+
+    <!-- Floating Admin Mode Return Button (Only visible when unlocked via Admin or Preview mode) -->
+    <button id="admin-return-btn" type="button" onclick="returnToLockView()"
+        class="hidden fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-[#2C1D2A]/95 text-[#F4E9E1] border border-[#E6C7B2]/45 shadow-2xl backdrop-blur-md hover:bg-[#3E2A3A] transition">
+        <i data-lucide="lock" class="w-4 h-4 text-[#E6C7B2]"></i>
+        <span>Admin Mode — Back to Lock View</span>
+    </button>
+
+    <!-- ============================================================
+         STAGE 1: COUNTDOWN LOCK SCREEN (Public View)
+         ============================================================ -->
+    <section id="stage-countdown"
+        class="stage-layer relative overflow-hidden min-h-screen flex items-center justify-center px-4 py-12">
+        <!-- Soft Ambient Orbs & Twinkling Midnight Stars -->
+        <div class="countdown-orb countdown-orb-1" aria-hidden="true"></div>
+        <div class="countdown-orb countdown-orb-2" aria-hidden="true"></div>
+        <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+            <span class="cd-star" style="top:12%; left:18%; width:3px; height:3px; --dur:3.2s; --delay:0.2s;"></span>
+            <span class="cd-star" style="top:20%; left:82%; width:4px; height:4px; --dur:4.1s; --delay:1.1s;"></span>
+            <span class="cd-star" style="top:34%; left:9%; width:2.5px; height:2.5px; --dur:3.6s; --delay:0.7s;"></span>
+            <span class="cd-star"
+                style="top:15%; left:52%; width:2.5px; height:2.5px; --dur:2.9s; --delay:1.6s;"></span>
+            <span class="cd-star"
+                style="top:68%; left:14%; width:3.5px; height:3.5px; --dur:4.4s; --delay:0.5s;"></span>
+            <span class="cd-star" style="top:76%; left:86%; width:3px; height:3px; --dur:3.5s; --delay:1.3s;"></span>
+            <span class="cd-star"
+                style="top:54%; left:92%; width:2.5px; height:2.5px; --dur:3.8s; --delay:0.9s;"></span>
+            <span class="cd-star" style="top:86%; left:42%; width:3px; height:3px; --dur:4.2s; --delay:0.4s;"></span>
+            <span class="cd-star" style="top:28%; left:72%; width:2px; height:2px; --dur:3.1s; --delay:1.8s;"></span>
+            <span class="cd-star" style="top:82%; left:26%; width:2px; height:2px; --dur:3.7s; --delay:1.2s;"></span>
+        </div>
+
+        <div class="envelope-card countdown-envelope w-full max-w-xl rounded-3xl p-7 sm:p-11 text-center fade-up">
+            <div class="envelope-flap" style="height: 98px;"></div>
+            <div class="countdown-inner-border"></div>
+
+            <!-- Decorative Wax Heart Seal at Flap Tip -->
+            <div class="wax-seal-badge" aria-hidden="true">
+                <i data-lucide="heart" class="w-5 h-5 text-[#FAF3EE] fill-[#FAF3EE]/90"></i>
+            </div>
+
+            <div class="relative z-10 pt-24 sm:pt-28">
+                <div
+                    class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#362433]/65 border border-[#E6C7B2]/30 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#E6C7B2] mb-3.5">
+                    <i data-lucide="sparkles" class="w-3 h-3"></i>
+                    <span>A Keepsake Waiting For You</span>
+                </div>
+
+                <p
+                    class="font-script text-3xl sm:text-4xl text-[#F3D9CA] mb-5 tracking-wide drop-shadow-[0_2px_10px_rgba(20,10,19,0.5)]">
+                    Sealed Until Midnight
+                </p>
+
+                <!-- Magazine Cutout / Ransom-Note Title (5 rapid clicks within 2.5s triggers Admin Mode) -->
+                <div id="admin-title-trigger" class="mb-7 space-y-2.5">
+                    <div class="cutout-word">
+                        <span class="cutout-letter cl-parchment text-2xl sm:text-4xl"
+                            style="transform: rotate(-4deg);">H</span>
+                        <span class="cutout-letter cl-champagne text-2xl sm:text-4xl"
+                            style="transform: rotate(3deg);">A</span>
+                        <span class="cutout-letter cl-plum text-2xl sm:text-4xl"
+                            style="transform: rotate(-2deg);">P</span>
+                        <span class="cutout-letter cl-mauve text-2xl sm:text-4xl"
+                            style="transform: rotate(4deg);">P</span>
+                        <span class="cutout-letter cl-parchment text-2xl sm:text-4xl"
+                            style="transform: rotate(-3deg);">Y</span>
+                    </div>
+                    <div class="cutout-word">
+                        <span class="cutout-letter cl-plum text-3xl sm:text-5xl"
+                            style="transform: rotate(3deg);">2</span>
+                        <span class="cutout-letter cl-parchment text-3xl sm:text-5xl"
+                            style="transform: rotate(-4deg);">0</span>
+                        <span class="cutout-letter cl-champagne text-3xl sm:text-5xl"
+                            style="transform: rotate(2deg);">2</span>
+                        <span class="cutout-letter cl-mauve text-3xl sm:text-5xl"
+                            style="transform: rotate(-3deg);">7</span>
+                    </div>
+                </div>
+
+                <!-- Target Midnight Timestamp Pill -->
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#2C1D2A]/55 border border-[#E6C7B2]/20 mb-5">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-[#E6C7B2]"></i>
+                    <p class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#E6C7B2]">
+                        January 1, 2027 • 12:00:00 AM IST
+                    </p>
+                </div>
+
+                <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#F4E9E1]/75 mb-3">
+                    It unlocks in
+                </p>
+
+                <!-- Live Countdown Grid -->
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-4 mb-6">
+                    <div class="countdown-tile rounded-2xl py-4 px-2">
+                        <div id="cd-days"
+                            class="font-serif-display lining-nums text-2xl sm:text-4xl font-semibold text-[#FAF3EE] tabular-nums"
+                            style="font-feature-settings: 'lnum' 1;">00</div>
+                        <div class="text-[9px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E6C7B2]/90 mt-1.5">Days
+                        </div>
+                    </div>
+                    <div class="countdown-tile rounded-2xl py-4 px-2">
+                        <div id="cd-hours"
+                            class="font-serif-display lining-nums text-2xl sm:text-4xl font-semibold text-[#FAF3EE] tabular-nums"
+                            style="font-feature-settings: 'lnum' 1;">00</div>
+                        <div class="text-[9px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E6C7B2]/90 mt-1.5">
+                            Hours</div>
+                    </div>
+                    <div class="countdown-tile rounded-2xl py-4 px-2">
+                        <div id="cd-minutes"
+                            class="font-serif-display lining-nums text-2xl sm:text-4xl font-semibold text-[#FAF3EE] tabular-nums"
+                            style="font-feature-settings: 'lnum' 1;">00</div>
+                        <div class="text-[9px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E6C7B2]/90 mt-1.5">
+                            Minutes</div>
+                    </div>
+                    <div class="countdown-tile countdown-tile-sec rounded-2xl py-4 px-2">
+                        <div id="cd-seconds"
+                            class="font-serif-display lining-nums text-2xl sm:text-4xl font-semibold text-[#F3D9CA] tabular-nums"
+                            style="font-feature-settings: 'lnum' 1;">00</div>
+                        <div class="text-[9px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E8B4BC] mt-1.5">Seconds
+                        </div>
+                    </div>
+                </div>
+
+                <p class="font-script text-xl sm:text-2xl text-[#F4E9E1]/80 mb-7">
+                    One last envelope—open when it's time.
+                </p>
+
+                <!-- Divider -->
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="h-px flex-1 bg-gradient-to-r from-transparent to-[#E6C7B2]/35"></div>
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#F4E9E1]/75">Unlock
+                        Now?</span>
+                    <div class="h-px flex-1 bg-gradient-to-l from-transparent to-[#E6C7B2]/35"></div>
+                </div>
+
+                <!-- Subtle Unlock Preview Form (No skip buttons, no hint buttons, no default values) -->
+                <form id="preview-unlock-form" onsubmit="handlePreviewUnlock(event)" class="max-w-sm mx-auto space-y-3">
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input id="preview-password-input" type="password" autocomplete="off"
+                            aria-label="Preview password"
+                            class="flex-1 rounded-xl bg-[#2C1D2A]/80 border border-[#E6C7B2]/35 px-4 py-2.5 text-sm text-[#FAF3EE] focus:outline-none focus:ring-2 focus:ring-[#E6C7B2]/60 shadow-inner" />
+                        <button type="submit"
+                            class="wax-btn rounded-xl px-5 py-2.5 text-sm font-semibold whitespace-nowrap">
+                            Unlock Now
+                        </button>
+                    </div>
+                    <p id="preview-password-error" class="hidden text-xs font-medium text-[#FFD1D8]">
+                        Incorrect password
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         STAGE 2: MEMORIES GALLERY (Unlocks Automatically at Midnight)
+         ============================================================ -->
+    <main id="stage-memories" class="stage-layer hidden min-h-screen px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="max-w-5xl mx-auto space-y-16 fade-up">
+
+            <!-- Top Hero Heading -->
+            <header class="stage3-hero-art-wrap text-center space-y-3 pt-6 sm:pt-10">
+
+                <div
+                    class="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#70496A]/65 backdrop-blur-sm border border-[#E6C7B2]/35 text-[11px] uppercase tracking-[0.22em] text-[#E6C7B2] mb-2">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Our Keepsake Page</span>
+                </div>
+                <h1 class="relative z-10 font-serif-display lining-nums text-4xl sm:text-6xl font-bold tracking-tight leading-tight text-[#FAF3EE] drop-shadow-[0_4px_16px_rgba(32,16,30,0.85)]"
+                    style="font-feature-settings: 'lnum' 1;">
+                    HAPPY NEW YEAR 2027<br>
+                    MY LOVE<br>
+                    THANMAYEE!
+                </h1>
+                <div class="relative z-10 flex justify-center pt-1">
+                    <img src="assets/images/mani.png" alt="Cute character holding lilies"
+                        class="w-28 sm:w-36 md:w-44 h-auto select-none pointer-events-none drop-shadow-[0_6px_14px_rgba(20,10,19,0.45)]" />
+                </div>
+                <p
+                    class="relative z-10 font-script text-3xl sm:text-4xl text-[#F3D9CA] drop-shadow-[0_2px_10px_rgba(32,16,30,0.8)]">
+                    Every moment we shared, kept softly right here
+                </p>
+
+                <!-- Our Relationship Song Player ("Sailor Song" by Gigi Perez) -->
+                <div class="relative z-10 w-full max-w-md mx-auto pt-4">
+                    <p
+                        class="font-script text-2xl sm:text-3xl text-[#E6C7B2] mb-2.5 drop-shadow-[0_2px_8px_rgba(32,16,30,0.75)]">
+                        Do you wanna listen to our relationship song?
+                    </p>
+                    <audio id="bg-music" src="assets/audio/sailor-song.m4a" loop preload="metadata"></audio>
+                    <input id="song-file-input" type="file" accept="audio/*" class="hidden"
+                        onchange="handleSongFileSelect(event)" />
+
+                    <div id="song-player-card"
+                        class="song-player-card rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 text-left">
+                        <div class="flex items-center gap-3.5 sm:gap-4">
+                            <!-- Vinyl Disc Icon -->
+                            <div class="song-disc shrink-0 w-12 h-12 rounded-full flex items-center justify-center"
+                                aria-hidden="true">
+                                <div class="w-2.5 h-2.5 rounded-full bg-[#F4E9E1]/90"></div>
+                            </div>
+
+                            <!-- Track Info & Progress -->
+                            <div class="flex-1 min-w-0">
+                                <p class="text-[10px] uppercase tracking-[0.2em] text-[#E6C7B2]">Our Song</p>
+                                <p
+                                    class="font-serif-display text-base sm:text-lg font-semibold text-[#FAF3EE] leading-tight truncate">
+                                    Sailor Song
+                                </p>
+                                <p class="text-xs text-[#F3D9CA]/80 truncate mb-2">Gigi Perez</p>
+
+                                <input id="song-progress" type="range" min="0" max="100" value="0" step="0.1"
+                                    aria-label="Song progress" class="song-progress block" />
+                                <div class="flex justify-between text-[10px] tabular-nums text-[#F4E9E1]/65 mt-1">
+                                    <span id="song-current-time">0:00</span>
+                                    <span id="song-duration">0:00</span>
+                                </div>
+                            </div>
+
+                            <!-- Play / Pause Button -->
+                            <button id="song-play-btn" type="button" onclick="toggleSongPlayback()"
+                                aria-label="Play Sailor Song by Gigi Perez"
+                                class="wax-btn shrink-0 w-11 h-11 rounded-full flex items-center justify-center">
+                                <svg id="song-icon-play" viewBox="0 0 24 24" class="w-5 h-5 fill-current ml-0.5"
+                                    aria-hidden="true">
+                                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                                </svg>
+                                <svg id="song-icon-pause" viewBox="0 0 24 24" class="hidden w-5 h-5 fill-current"
+                                    aria-hidden="true">
+                                    <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                                    <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Shown only if assets/audio/sailor-song.m4a fails to load -->
+                        <p id="song-missing-hint"
+                            class="hidden text-[11px] text-[#F3D9CA]/85 text-center mt-3 pt-2.5 border-t border-[#E6C7B2]/20">
+                            Add your audio file at <code
+                                class="px-1.5 py-0.5 rounded bg-[#2C1D2A]/70 text-[#E6C7B2]">assets/audio/sailor-song.m4a</code>
+                            or
+                            <label for="song-file-input"
+                                class="underline decoration-[#E6C7B2]/70 underline-offset-2 text-[#FAF3EE] hover:text-[#E6C7B2] cursor-pointer">choose
+                                a file</label>
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- MEMORY 01: Always Us & Together Forever -->
+            <div id="memory-slide-1" class="space-y-12">
+                <!-- Signature Editable Photo Highlights with Parchment Description Boxes -->
+                <section aria-label="Signature Photos"
+                    class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-10 items-start justify-items-center py-2">
+
+                    <!-- 1. "Always Us" Tilted Polaroid Frame + Description -->
+                    <div class="flex flex-col items-center gap-4 w-full max-w-sm">
+                        <div class="w-full flex flex-col items-center justify-center md:min-h-[410px]">
+                            <div class="polaroid-frame w-full max-w-xs">
+                                <div class="relative aspect-square w-full overflow-hidden rounded-sm bg-[#3B2838]">
+                                    <img id="img-always-us" src="assets/images/left-cropped.jpg" alt="Always Us"
+                                        class="w-full h-full object-cover object-center" />
+                                </div>
+                                <div class="mt-3.5 mb-1 text-center">
+                                    <p class="font-script text-3xl font-semibold text-[#3B2435]">Always Us</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Editable Warm Parchment Description Box for Always Us -->
+                        <div class="parchment-note w-full rounded-xl p-4 sm:p-5 mt-1">
+                            <label for="desc-always-us"
+                                class="block font-script text-2xl font-semibold text-[#5D3B58] mb-1.5">
+                                A note for Always Us
+                            </label>
+                            <textarea id="desc-always-us" rows="4"
+                                placeholder="Write a short note or description about this memory..."
+                                class="w-full bg-transparent text-sm text-[#3B2435] placeholder-[#70496A]/55 focus:outline-none resize-y leading-relaxed">I will never forget the day we met in the college canteen, when our eyes locked and the rest of the world simply faded away.</textarea>
+                        </div>
+                    </div>
+
+                    <!-- 2. "Together Forever" Vintage Lace-Doily Heart Frame + Description -->
+                    <div class="flex flex-col items-center gap-4 w-full max-w-sm">
+                        <div class="w-full flex flex-col items-center justify-center md:min-h-[410px]">
+                            <div class="doily-wrapper">
+                                <svg viewBox="0 0 300 282" class="doily-heart-svg" aria-hidden="true">
+                                    <defs>
+                                        <filter id="softLace">
+                                            <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#221320"
+                                                flood-opacity="0.35" />
+                                        </filter>
+                                        <clipPath id="heart-photo-clip">
+                                            <path
+                                                d="M150,254 C150,254 32,176 32,92 C32,48 66,22 102,22 C124,22 141,35 150,51 C159,35 176,22 198,22 C234,22 268,48 268,92 C268,176 150,254 150,254 Z" />
+                                        </clipPath>
+                                    </defs>
+                                    <!-- Outer scalloped lace doily heart -->
+                                    <path
+                                        d="M150,270 C150,270 18,186 18,92 C18,40 58,10 100,10 C124,10 142,24 150,40 C158,24 176,10 200,10 C242,10 282,40 282,92 C282,186 150,270 150,270 Z"
+                                        fill="#F4E9E1" stroke="#E6C7B2" stroke-width="6" stroke-dasharray="6 7"
+                                        stroke-linecap="round" filter="url(#softLace)" />
+                                    <!-- Heart-clipped photo filling right up to the inner stitch -->
+                                    <image id="img-together-forever" href="assets/images/together-forever-zoomout.jpg"
+                                        x="28" y="18" width="244" height="244" preserveAspectRatio="xMidYMid slice"
+                                        clip-path="url(#heart-photo-clip)" />
+                                    <!-- Inner stitched trim drawn softly over the edge -->
+                                    <path
+                                        d="M150,254 C150,254 32,176 32,92 C32,48 66,22 102,22 C124,22 141,35 150,51 C159,35 176,22 198,22 C234,22 268,48 268,92 C268,176 150,254 150,254 Z"
+                                        fill="none" stroke="#E6C7B2" stroke-opacity="0.85" stroke-width="2.2"
+                                        stroke-dasharray="4 5" />
+                                </svg>
+                            </div>
+
+                            <p class="font-script text-3xl font-semibold text-[#F4E9E1] mt-2">Together Forever</p>
+                        </div>
+
+                        <!-- Editable Warm Parchment Description Box for Together Forever -->
+                        <div class="parchment-note w-full rounded-xl p-4 sm:p-5 mt-1">
+                            <label for="desc-together-forever"
+                                class="block font-script text-2xl font-semibold text-[#5D3B58] mb-1.5">
+                                A note for Together Forever
+                            </label>
+                            <textarea id="desc-together-forever" rows="4"
+                                placeholder="Write a short note or description about what this means to you..."
+                                class="w-full bg-transparent text-sm text-[#3B2435] placeholder-[#70496A]/55 focus:outline-none resize-y leading-relaxed">I still remember those classroom glances when you were secretly staring at me—and the moment I suddenly caught your eye, you got shy, and I asked, 'Why are you looking at me like that?'</textarea>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Romantic Section Divider -->
+            <div class="flex items-center justify-center gap-4 py-2" aria-hidden="true">
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-r from-transparent to-[#E6C7B2]/45"></div>
+                <i data-lucide="heart" class="w-4 h-4 text-[#F3D9CA] fill-[#F3D9CA]/35"></i>
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-l from-transparent to-[#E6C7B2]/45"></div>
+            </div>
+
+            <!-- MEMORY 02: Our Last College Fest -->
+            <div id="memory-slide-2" class="space-y-12">
+                <section aria-label="Our Last College Fest" class="space-y-10">
+                    <!-- Slide 2 Header -->
+                    <div class="text-center space-y-2.5">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#70496A]/55 border border-[#E6C7B2]/30 text-[11px] uppercase tracking-[0.2em] text-[#E6C7B2]">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Memory 02 • College Days</span>
+                        </div>
+                        <h2
+                            class="font-serif-display text-3xl sm:text-5xl font-bold tracking-tight text-[#FAF3EE] drop-shadow-[0_4px_14px_rgba(32,16,30,0.75)]">
+                            Our Last College Fest
+                        </h2>
+                        <p class="font-script text-2xl sm:text-3xl text-[#F3D9CA]">
+                            One unforgettable day of lights, laughter, and us
+                        </p>
+                    </div>
+
+                    <!-- Fest Polaroid Video Frames Grid (Click any slot or Add More Videos) -->
+                    <div id="fest-videos-grid"
+                        class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-10 items-center justify-items-center py-2">
+                        <!-- Fest Video 1 -->
+                        <div class="polaroid-frame w-full max-w-sm">
+                            <div
+                                class="relative aspect-[4/5] sm:aspect-square w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-fest-1"
+                                    src="https://drive.google.com/file/d/12KrZa6a3ggfqEEwaPznPEL6xXszGuZnj/view?usp=sharing"
+                                    controls muted playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="The Fest Glow" aria-label="Fest video 1 caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <!-- Fest Video 2 -->
+                        <div class="polaroid-frame fest-polaroid-right w-full max-w-sm">
+                            <div
+                                class="relative aspect-[4/5] sm:aspect-square w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-fest-2"
+                                    src="https://drive.google.com/file/d/1qDVxbOUkWC07eoy6pw6diZ5GwKpUmToP/view?usp=sharing"
+                                    controls muted playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="Our Favorite Moment" aria-label="Fest video 2 caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <!-- Fest Video 3 -->
+                        <div class="polaroid-frame w-full max-w-sm">
+                            <div
+                                class="relative aspect-[4/5] sm:aspect-square w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-fest-3"
+                                    src="https://drive.google.com/file/d/1V3miToUZ1rz_C21hsGIDdUUYREaBAeon/view?usp=sharing"
+                                    controls playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="Laughter & Music" aria-label="Fest video 3 caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <!-- Fest Video 4 -->
+                        <div class="polaroid-frame fest-polaroid-right w-full max-w-sm">
+                            <div
+                                class="relative aspect-[4/5] sm:aspect-square w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-fest-4"
+                                    src="https://drive.google.com/file/d/19oe4qfKama6QWyu3E137l9xnYKhYPcbj/view?usp=sharing"
+                                    controls muted playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="Unforgettable Us" aria-label="Fest video 4 caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Big Single Centered Fest Video Frame -->
+                    <div class="flex justify-center pt-2">
+                        <div class="polaroid-frame w-full max-w-2xl" style="transform: rotate(-0.8deg);">
+                            <div class="relative aspect-video w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-fest-5"
+                                    src="https://drive.google.com/file/d/1ws2uJ9Cs93X56tQEItpoLLgZwfgYNZiW/view?usp=sharing"
+                                    controls playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                            <div class="mt-3.5 mb-1 text-center">
+                                <input type="text" value="Close to My Heart" aria-label="Featured fest video caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl sm:text-4xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editable Warm Parchment Description Box for Our Last College Fest -->
+                    <div class="parchment-note w-full max-w-2xl mx-auto rounded-xl p-5 sm:p-6">
+                        <label for="desc-college-fest"
+                            class="block font-script text-2xl sm:text-3xl font-semibold text-[#5D3B58] mb-2">
+                            Why Sailor Song is our relationship song?
+                        </label>
+                        <textarea id="desc-college-fest" rows="4"
+                            placeholder="Write your favorite memory from our last college fest together..."
+                            class="w-full bg-transparent text-sm sm:text-base text-[#3B2435] placeholder-[#70496A]/55 focus:outline-none resize-y leading-relaxed">This video edit and this song are really close to my heart, which is why this song ended up becoming our relationship song :)</textarea>
+                    </div>
+
+                    <p class="text-center font-script text-2xl sm:text-3xl text-[#E6C7B2] pt-2">
+                        And sorry for being loser :)
+                    </p>
+                </section>
+            </div>
+
+            <!-- Romantic Section Divider -->
+            <div class="flex items-center justify-center gap-4 py-2" aria-hidden="true">
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-r from-transparent to-[#E6C7B2]/45"></div>
+                <i data-lucide="heart" class="w-4 h-4 text-[#F3D9CA] fill-[#F3D9CA]/35"></i>
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-l from-transparent to-[#E6C7B2]/45"></div>
+            </div>
+
+            <!-- MEMORY 03: My First Love Letter For You -->
+            <div id="memory-slide-3" class="space-y-12">
+                <section aria-label="My First Love Letter For You" class="space-y-10">
+                    <!-- Section 3 Header -->
+                    <div class="text-center space-y-2.5">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#70496A]/55 border border-[#E6C7B2]/30 text-[11px] uppercase tracking-[0.2em] text-[#E6C7B2]">
+                            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                            <span>Memory 03 • Written From My Heart</span>
+                        </div>
+                        <h2
+                            class="font-serif-display text-3xl sm:text-5xl font-bold tracking-tight text-[#FAF3EE] drop-shadow-[0_4px_14px_rgba(32,16,30,0.75)]">
+                            My First Love Letter For You
+                        </h2>
+                        <p class="font-script text-2xl sm:text-3xl text-[#F3D9CA]">
+                            Every word I wrote for you, kept safe right here
+                        </p>
+                    </div>
+
+                    <!-- Love Letter Polaroid Frames Grid (uses object-contain so nothing is cropped) -->
+                    <div id="letter-photos-grid"
+                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-8 items-center justify-items-center py-2">
+                        <!-- First Collage: Love Letter -->
+                        <div class="polaroid-frame w-full max-w-sm">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#F4E9E1]">
+                                <img id="img-letter-cover" src="assets/images/letter-cover.jpg" alt="Love Letter"
+                                    onclick="openLetterLightbox(this)" class="letter-polaroid-img w-full h-full" />
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="Love Letter" aria-label="Love letter caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <!-- Letter Photo 1 -->
+                        <div class="polaroid-frame fest-polaroid-right w-full max-w-sm">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#F4E9E1]">
+                                <img id="img-letter-1" src="assets/images/letter-page-1.jpg"
+                                    alt="My first love letter page 1" onclick="openLetterLightbox(this)"
+                                    class="letter-polaroid-img w-full h-full" />
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="Page One" aria-label="Love letter photo 1 caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <!-- Letter Photo 2 -->
+                        <div class="polaroid-frame w-full max-w-sm">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#F4E9E1]">
+                                <img id="img-letter-2" src="assets/images/letter-page-2.jpg"
+                                    alt="My first love letter page 2" onclick="openLetterLightbox(this)"
+                                    class="letter-polaroid-img w-full h-full" />
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="Page Two" aria-label="Love letter photo 2 caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editable Warm Parchment Note Box -->
+                    <div class="parchment-note w-full max-w-2xl mx-auto rounded-xl p-5 sm:p-6">
+                        <label for="desc-love-letter"
+                            class="block font-script text-2xl sm:text-3xl font-semibold text-[#5D3B58] mb-2">
+                            A little note about this letter
+                        </label>
+                        <textarea id="desc-love-letter" rows="4"
+                            placeholder="Write anything you'd like to say about your first love letter..."
+                            class="w-full bg-transparent text-sm sm:text-base text-[#3B2435] placeholder-[#70496A]/55 focus:outline-none resize-y leading-relaxed">I'm no king or knight—but this first love letter is as precious to me as any kingdom.</textarea>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Romantic Section Divider -->
+            <div class="flex items-center justify-center gap-4 py-2" aria-hidden="true">
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-r from-transparent to-[#E6C7B2]/45"></div>
+                <i data-lucide="heart" class="w-4 h-4 text-[#F3D9CA] fill-[#F3D9CA]/35"></i>
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-l from-transparent to-[#E6C7B2]/45"></div>
+            </div>
+
+            <!-- MEMORY 04: Flower Bouquet -->
+            <div id="memory-slide-4" class="space-y-12">
+                <section aria-label="Flower Bouquet" class="space-y-10">
+                    <!-- Section 4 Header -->
+                    <div class="text-center space-y-2.5">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#70496A]/55 border border-[#E6C7B2]/30 text-[11px] uppercase tracking-[0.2em] text-[#E6C7B2]">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Memory 04 • Just For You</span>
+                        </div>
+                        <h2
+                            class="font-serif-display text-3xl sm:text-5xl font-bold tracking-tight text-[#FAF3EE] drop-shadow-[0_4px_14px_rgba(32,16,30,0.75)]">
+                            Flower Bouquet
+                        </h2>
+                        <p class="font-script text-2xl sm:text-3xl text-[#F3D9CA]">
+                            Flowers fade, but this moment blooms forever
+                        </p>
+                    </div>
+
+                    <!-- Single Centered Bouquet Polaroid Frame -->
+                    <div id="bouquet-photos-grid" class="flex justify-center py-2">
+                        <!-- Bouquet Photo -->
+                        <div class="polaroid-frame w-full max-w-sm">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#F4E9E1]">
+                                <img id="img-bouquet-1" src="assets/images/bouquet.jpg" alt="Flower bouquet photo"
+                                    onclick="openLetterLightbox(this)" class="letter-polaroid-img w-full h-full" />
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="For My Love" aria-label="Flower bouquet caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editable Warm Parchment Note Box -->
+                    <div class="parchment-note w-full max-w-2xl mx-auto rounded-xl p-5 sm:p-6">
+                        <label for="desc-flower-bouquet"
+                            class="block font-script text-2xl sm:text-3xl font-semibold text-[#5D3B58] mb-2">
+                            A note about this bouquet
+                        </label>
+                        <textarea id="desc-flower-bouquet" rows="4"
+                            placeholder="Write a sweet note about the flower bouquet..."
+                            class="w-full bg-transparent text-sm sm:text-base text-[#3B2435] placeholder-[#70496A]/55 focus:outline-none resize-y leading-relaxed">I had this bouquet handmade and carried it for miles—shielding it from the rain and keeping it safe from every bump on the way—just so it would reach you as perfect as the love I have for you.</textarea>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Romantic Section Divider -->
+            <div class="flex items-center justify-center gap-4 py-2" aria-hidden="true">
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-r from-transparent to-[#E6C7B2]/45"></div>
+                <i data-lucide="heart" class="w-4 h-4 text-[#F3D9CA] fill-[#F3D9CA]/35"></i>
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-l from-transparent to-[#E6C7B2]/45"></div>
+            </div>
+
+            <!-- MEMORY 05: Our First Midnight Ride to the Beach -->
+            <div id="memory-slide-5" class="space-y-12">
+                <section aria-label="Our First Midnight Ride to the Beach" class="space-y-10">
+                    <!-- Section 5 Header -->
+                    <div class="text-center space-y-2.5">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#70496A]/55 border border-[#E6C7B2]/30 text-[11px] uppercase tracking-[0.2em] text-[#E6C7B2]">
+                            <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+                            <span>Memory 05 • Waves &amp; Stars</span>
+                        </div>
+                        <h2
+                            class="font-serif-display text-3xl sm:text-5xl font-bold tracking-tight text-[#FAF3EE] drop-shadow-[0_4px_14px_rgba(32,16,30,0.75)]">
+                            Our First Midnight Ride to the Beach
+                        </h2>
+                        <p class="font-script text-2xl sm:text-3xl text-[#F3D9CA]">
+                            City lights, sea breeze, and just us on the road
+                        </p>
+                    </div>
+
+                    <!-- 2x2 Tilted Midnight Ride Video Grid -->
+                    <div id="beach-videos-grid"
+                        class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-10 items-center justify-items-center py-2">
+                        <!-- Beach Video 1 -->
+                        <div class="polaroid-frame w-full max-w-sm">
+                            <div
+                                class="relative aspect-[4/5] sm:aspect-square w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-beach-1"
+                                    src="https://drive.google.com/file/d/1dNPVy-WoCBIJT8FG8f2ltlB7yBDzJCRR/view?usp=sharing"
+                                    controls playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="Midnight Breeze" aria-label="Beach ride video 1 caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <!-- Beach Video 2 -->
+                        <div class="polaroid-frame fest-polaroid-right w-full max-w-sm">
+                            <div
+                                class="relative aspect-[4/5] sm:aspect-square w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-beach-2"
+                                    src="https://drive.google.com/file/d/1SOOGhYhtqcjgGq_Lc0IoWGlRYeWhttIO/view?usp=sharing"
+                                    controls playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="Midnight Laughs" aria-label="Beach ride video 2 caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <!-- Beach Video 3 -->
+                        <div class="polaroid-frame w-full max-w-sm">
+                            <div
+                                class="relative aspect-[4/5] sm:aspect-square w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-beach-3"
+                                    src="https://drive.google.com/file/d/1WenA8V7zK__awUhTsxG5B7P540NlPRv5/view?usp=sharing"
+                                    controls playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="Under the Stars" aria-label="Beach ride video 3 caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <!-- Beach Video 4 -->
+                        <div class="polaroid-frame fest-polaroid-right w-full max-w-sm">
+                            <div
+                                class="relative aspect-[4/5] sm:aspect-square w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-beach-4"
+                                    src="https://drive.google.com/file/d/1K8jj52W-nlbQ8xMzFDSiTuZEPpmYa2Wb/view?usp=sharing"
+                                    controls playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="Just Us" aria-label="Beach ride video 4 caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editable Warm Parchment Note Box -->
+                    <div class="parchment-note w-full max-w-2xl mx-auto rounded-xl p-5 sm:p-6">
+                        <label for="desc-beach-night"
+                            class="block font-script text-2xl sm:text-3xl font-semibold text-[#5D3B58] mb-2">
+                            A note from our midnight ride
+                        </label>
+                        <textarea id="desc-beach-night" rows="4"
+                            placeholder="Write your favorite memory from our first midnight ride to the beach..."
+                            class="w-full bg-transparent text-sm sm:text-base text-[#3B2435] placeholder-[#70496A]/55 focus:outline-none resize-y leading-relaxed">I remember being heavily drunk on that midnight ride, barely aware of anything around me—yet even in that state, the one thing I never stopped caring about was your safety and laugh with you.</textarea>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Romantic Section Divider -->
+            <div class="flex items-center justify-center gap-4 py-2" aria-hidden="true">
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-r from-transparent to-[#E6C7B2]/45"></div>
+                <i data-lucide="heart" class="w-4 h-4 text-[#F3D9CA] fill-[#F3D9CA]/35"></i>
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-l from-transparent to-[#E6C7B2]/45"></div>
+            </div>
+
+            <!-- MEMORY 06: Birthday 2025 -->
+            <div id="memory-slide-6" class="space-y-12">
+                <section aria-label="Birthday 2025" class="space-y-10">
+                    <!-- Section 6 Header -->
+                    <div class="text-center space-y-2.5">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#70496A]/55 border border-[#E6C7B2]/30 text-[11px] uppercase tracking-[0.2em] text-[#E6C7B2]">
+                            <i data-lucide="gift" class="w-3.5 h-3.5"></i>
+                            <span>Memory 06 • Birthday 2025</span>
+                        </div>
+                        <h2 class="font-serif-display lining-nums text-3xl sm:text-5xl font-bold tracking-tight text-[#FAF3EE] drop-shadow-[0_4px_14px_rgba(32,16,30,0.75)]"
+                            style="font-feature-settings: 'lnum' 1;">
+                            Birthday 2025
+                        </h2>
+                        <p
+                            class="font-script text-2xl sm:text-3xl md:text-4xl sm:whitespace-nowrap text-[#F3D9CA] leading-snug drop-shadow-[0_2px_10px_rgba(32,16,30,0.75)]">
+                            A bad start that turned into our best memory.
+                        </p>
+                    </div>
+
+                    <!-- Single Centered Birthday 2025 Polaroid Video Frame -->
+                    <div id="birthday-videos-grid" class="flex justify-center py-2">
+                        <div class="polaroid-frame w-full max-w-2xl" style="transform: rotate(-0.8deg);">
+                            <div class="relative aspect-video w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-birthday-1"
+                                    src="https://drive.google.com/file/d/1IFNKnCcaEBiXCOGG8XLw8w6vwrWFnlFA/view?usp=sharing"
+                                    controls playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                            <div class="mt-3.5 mb-1 text-center">
+                                <input type="text" value="Our Best Memory" aria-label="Birthday 2025 video caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl sm:text-4xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editable Warm Parchment Note Box -->
+                    <div class="parchment-note w-full max-w-2xl mx-auto rounded-xl p-5 sm:p-6">
+                        <label for="desc-birthday-2025"
+                            class="block font-script text-2xl sm:text-3xl font-semibold text-[#5D3B58] mb-2">
+                            A note from Birthday 2025
+                        </label>
+                        <textarea id="desc-birthday-2025" rows="4"
+                            placeholder="Write your favorite memory from Birthday 2025..."
+                            class="w-full bg-transparent text-sm sm:text-base text-[#3B2435] placeholder-[#70496A]/55 focus:outline-none resize-y leading-relaxed">Even after such a bad start to your birthday, when I told you to go home and we'd celebrate later, you just stayed and chose me. That meant more than you know—and we turned that whole day into one of my favorite memories. Thanks for choosing me even when things weren't going right.</textarea>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Romantic Section Divider -->
+            <div class="flex items-center justify-center gap-4 py-2" aria-hidden="true">
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-r from-transparent to-[#E6C7B2]/45"></div>
+                <i data-lucide="heart" class="w-4 h-4 text-[#F3D9CA] fill-[#F3D9CA]/35"></i>
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-l from-transparent to-[#E6C7B2]/45"></div>
+            </div>
+
+            <!-- MEMORY 07: Birthday 2026 -->
+            <div id="memory-slide-7" class="space-y-12">
+                <section aria-label="Birthday 2026" class="space-y-10">
+                    <!-- Section 7 Header -->
+                    <div class="text-center space-y-2.5">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#70496A]/55 border border-[#E6C7B2]/30 text-[11px] uppercase tracking-[0.2em] text-[#E6C7B2]">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Memory 07 • Birthday 2026</span>
+                        </div>
+                        <h2 class="font-serif-display lining-nums text-3xl sm:text-5xl font-bold tracking-tight text-[#FAF3EE] drop-shadow-[0_4px_14px_rgba(32,16,30,0.75)]"
+                            style="font-feature-settings: 'lnum' 1;">
+                            Birthday 2026
+                        </h2>
+                        <p
+                            class="font-script text-2xl sm:text-3xl md:text-4xl sm:whitespace-nowrap text-[#F3D9CA] leading-snug drop-shadow-[0_2px_10px_rgba(32,16,30,0.75)]">
+                            The best one ever!
+                        </p>
+                    </div>
+
+                    <!-- Two Tilted Birthday 2026 Polaroid Frames -->
+                    <div id="birthday-2026-grid"
+                        class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-10 items-center justify-items-center py-2">
+                        <!-- Birthday 2026 Video 1 -->
+                        <div class="polaroid-frame w-full max-w-sm">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-birthday-2026-1"
+                                    src="https://drive.google.com/file/d/19hHHlx4jcLkAG5kh_0lOzZckPmhl1qyc/view?usp=sharing"
+                                    controls playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="Best Day Ever" aria-label="Birthday 2026 video 1 caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <!-- Birthday 2026 Video 2 -->
+                        <div class="polaroid-frame fest-polaroid-right w-full max-w-sm">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-birthday-2026-2"
+                                    src="https://drive.google.com/file/d/1UDSp3ggwFCAYD6amX6OHxrxG2V18Kp8E/view?usp=sharing"
+                                    controls playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                            <div class="mt-3 mb-0.5 text-center">
+                                <input type="text" value="Pure Happiness" aria-label="Birthday 2026 video 2 caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Merged Birthday 2026 Video Collage (301 → 326 → 857 → 2962) -->
+                    <div class="flex justify-center pt-2">
+                        <div class="polaroid-frame w-full max-w-sm" style="transform: rotate(-0.8deg);">
+                            <div class="relative aspect-[9/16] w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-birthday-2026-merged"
+                                    src="https://drive.google.com/file/d/19hHHlx4jcLkAG5kh_0lOzZckPmhl1qyc/view?usp=sharing"
+                                    controls playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                            <div class="mt-3.5 mb-1 text-center">
+                                <input type="text" value="Every Little Moment"
+                                    aria-label="Merged birthday 2026 video caption"
+                                    class="w-full bg-transparent text-center font-script text-3xl font-semibold text-[#3B2435] focus:outline-none" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editable Warm Parchment Note Box -->
+                    <div class="parchment-note w-full max-w-2xl mx-auto rounded-xl p-5 sm:p-6">
+                        <label for="desc-birthday-2026"
+                            class="block font-script text-2xl sm:text-3xl font-semibold text-[#5D3B58] mb-2">
+                            A note from Birthday 2026
+                        </label>
+                        <textarea id="desc-birthday-2026" rows="4"
+                            placeholder="Write your favorite memory from Birthday 2026..."
+                            class="w-full bg-transparent text-sm sm:text-base text-[#3B2435] placeholder-[#70496A]/55 focus:outline-none resize-y leading-relaxed">In 2026, I surprised you by traveling all the way to Chennai just to see you. Watching your face light up when I showed up made every mile worth it.</textarea>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Romantic Section Divider -->
+            <div class="flex items-center justify-center gap-4 py-2" aria-hidden="true">
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-r from-transparent to-[#E6C7B2]/45"></div>
+                <i data-lucide="heart" class="w-4 h-4 text-[#F3D9CA] fill-[#F3D9CA]/35"></i>
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-l from-transparent to-[#E6C7B2]/45"></div>
+            </div>
+
+            <!-- MEMORY 08: Your Graduation 2026 -->
+            <div id="memory-slide-8" class="space-y-12">
+                <section aria-label="Your Graduation 2026" class="space-y-10">
+                    <!-- Section 8 Header -->
+                    <div class="text-center space-y-2.5">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#70496A]/55 border border-[#E6C7B2]/30 text-[11px] uppercase tracking-[0.2em] text-[#E6C7B2]">
+                            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                            <span>Memory 08 • Graduation 2026</span>
+                        </div>
+                        <h2 class="font-serif-display lining-nums text-3xl sm:text-5xl font-bold tracking-tight text-[#FAF3EE] drop-shadow-[0_4px_14px_rgba(32,16,30,0.75)]"
+                            style="font-feature-settings: 'lnum' 1;">
+                            Your Graduation 2026
+                        </h2>
+                        <p
+                            class="font-script text-2xl sm:text-3xl md:text-4xl sm:whitespace-nowrap text-[#F3D9CA] leading-snug drop-shadow-[0_2px_10px_rgba(32,16,30,0.75)]">
+                            So proud of everything you achieved, my love
+                        </p>
+                    </div>
+
+                    <!-- Big Single Gift-Wrapped Graduation Collage -->
+                    <div class="gift-stage py-2">
+                        <!-- Wrapped Gift Box (Click to unwrap surprise!) -->
+                        <button id="graduation-gift-box" type="button" onclick="unwrapGraduationGift(event)"
+                            aria-label="Tap to unwrap your graduation gift"
+                            class="gift-wrap-card block w-full aspect-[4/5] relative cursor-pointer text-center">
+                            <div class="gift-ribbon-v"></div>
+                            <div class="gift-ribbon-h"></div>
+
+                            <!-- Satin Ribbon Bow SVG -->
+                            <div class="gift-bow" aria-hidden="true">
+                                <svg width="112" height="84" viewBox="0 0 112 84" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M56 42 C42 12, 8 10, 12 36 C15 54, 42 46, 56 42 Z" fill="#F3D9CA"
+                                        stroke="#B88B74" stroke-width="2.2" />
+                                    <path d="M56 42 C70 12, 104 10, 100 36 C97 54, 70 46, 56 42 Z" fill="#E6C7B2"
+                                        stroke="#B88B74" stroke-width="2.2" />
+                                    <path d="M50 44 L30 78 L46 68 L56 48 Z" fill="#E6C7B2" stroke="#B88B74"
+                                        stroke-width="1.8" />
+                                    <path d="M62 44 L82 78 L66 68 L56 48 Z" fill="#F3D9CA" stroke="#B88B74"
+                                        stroke-width="1.8" />
+                                    <ellipse cx="56" cy="42" rx="11" ry="9" fill="#FAF3EE" stroke="#B88B74"
+                                        stroke-width="2.2" />
+                                </svg>
+                            </div>
+
+                            <!-- Gift Tag Label -->
+                            <div class="absolute bottom-7 inset-x-0 flex flex-col items-center gap-1.5 z-10 px-4">
+                                <span
+                                    class="px-5 py-2 rounded-full bg-[#2C1D2A]/90 border border-[#E6C7B2]/60 shadow-xl font-script text-2xl sm:text-3xl text-[#FAF3EE] tracking-wide">
+                                    Tap to unwrap your surprise
+                                </span>
+                                <span class="text-[10px] uppercase tracking-[0.22em] text-[#F3D9CA]/85 drop-shadow">
+                                    A special graduation memory inside
+                                </span>
+                            </div>
+                        </button>
+
+                        <!-- Revealed Big Single Graduation Polaroid Frame -->
+                        <div id="graduation-gift-content" class="hidden">
+                            <div class="polaroid-frame w-full max-w-lg mx-auto" style="transform: rotate(-0.8deg);">
+                                <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#F4E9E1]">
+                                    <img id="img-graduation-1" src="assets/images/graduation-2026.png"
+                                        alt="Your Graduation 2026" onclick="openLetterLightbox(this)"
+                                        class="letter-polaroid-img w-full h-full" />
+                                </div>
+                                <div class="mt-3.5 mb-1 px-2 text-center">
+                                    <p contenteditable="true" aria-label="Graduation 2026 caption"
+                                        class="font-script text-2xl sm:text-3xl font-semibold text-[#3B2435] leading-snug focus:outline-none">
+                                        Sorry for not being there on your graduation day.</p>
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-5">
+                                <button type="button" onclick="rewrapGraduationGift()"
+                                    class="inline-flex items-center gap-1.5 text-xs text-[#E6C7B2]/75 hover:text-[#FAF3EE] underline decoration-[#E6C7B2]/45 underline-offset-4 transition">
+                                    <i data-lucide="gift" class="w-3.5 h-3.5"></i>
+                                    <span>Wrap gift again</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Small Mini-Polaroid Collages for Extra Graduation Memories -->
+                    <div id="graduation-mini-grid"
+                        class="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 items-center justify-items-center max-w-4xl mx-auto pt-2">
+                        <!-- Mini Collage 1 -->
+                        <div class="polaroid-frame w-full max-w-[190px]"
+                            style="padding: 8px 8px 14px 8px; transform: rotate(-2.2deg);">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#F4E9E1]">
+                                <img id="img-grad-mini-1" src="assets/images/grad-mini-1.jpg" alt="Graduation memory 1"
+                                    onclick="openLetterLightbox(this)"
+                                    class="w-full h-full object-cover object-center cursor-zoom-in" />
+                            </div>
+                        </div>
+
+                        <!-- Mini Collage 2 -->
+                        <div class="polaroid-frame w-full max-w-[190px]"
+                            style="padding: 8px 8px 14px 8px; transform: rotate(2deg);">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#F4E9E1]">
+                                <img id="img-grad-mini-2" src="assets/images/grad-mini-2.jpg" alt="Graduation memory 2"
+                                    onclick="openLetterLightbox(this)"
+                                    class="w-full h-full object-cover object-center cursor-zoom-in" />
+                            </div>
+                        </div>
+
+                        <!-- Mini Collage 3 -->
+                        <div class="polaroid-frame w-full max-w-[190px]"
+                            style="padding: 8px 8px 14px 8px; transform: rotate(-1.5deg);">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#F4E9E1]">
+                                <img id="img-grad-mini-3" src="assets/images/grad-mini-3.jpg" alt="Graduation memory 3"
+                                    onclick="openLetterLightbox(this)"
+                                    class="w-full h-full object-cover object-center cursor-zoom-in" />
+                            </div>
+                        </div>
+
+                        <!-- Mini Collage 4 (Video) -->
+                        <div class="polaroid-frame w-full max-w-[190px]"
+                            style="padding: 8px 8px 14px 8px; transform: rotate(2.4deg);">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-grad-mini-4"
+                                    src="https://drive.google.com/file/d/1WTjDDqNMhGaWxe2DIGTUmUDuZpDHF4UQ/view?usp=sharing"
+                                    controls playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editable Warm Parchment Note Box -->
+                    <div class="parchment-note w-full max-w-2xl mx-auto rounded-xl p-5 sm:p-6">
+                        <label for="desc-graduation-2026"
+                            class="block font-script text-2xl sm:text-3xl font-semibold text-[#5D3B58] mb-2">
+                            A note for your graduation
+                        </label>
+                        <textarea id="desc-graduation-2026" rows="4"
+                            placeholder="Write your congratulations and favorite memory from her graduation day..."
+                            class="w-full bg-transparent text-sm sm:text-base text-[#3B2435] placeholder-[#70496A]/55 focus:outline-none resize-y leading-relaxed">I'm so sorry I wasn't there for you or available on your graduation day. I'm still so proud of you.</textarea>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Romantic Section Divider -->
+            <div class="flex items-center justify-center gap-4 py-2" aria-hidden="true">
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-r from-transparent to-[#E6C7B2]/45"></div>
+                <i data-lucide="heart" class="w-4 h-4 text-[#F3D9CA] fill-[#F3D9CA]/35"></i>
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-l from-transparent to-[#E6C7B2]/45"></div>
+            </div>
+
+            <!-- MEMORY 09: My Daily Morning Routines -->
+            <div id="memory-slide-9" class="space-y-12">
+                <section aria-label="My Daily Morning Routines" class="space-y-10">
+                    <!-- Section 9 Header -->
+                    <div class="text-center space-y-2.5">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#70496A]/55 border border-[#E6C7B2]/30 text-[11px] uppercase tracking-[0.2em] text-[#E6C7B2]">
+                            <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                            <span>Memory 09 • Every Single Morning</span>
+                        </div>
+                        <h2
+                            class="font-serif-display text-3xl sm:text-5xl font-bold tracking-tight text-[#FAF3EE] drop-shadow-[0_4px_14px_rgba(32,16,30,0.75)]">
+                            My Daily Morning Routines
+                            <i data-lucide="heart"
+                                class="inline-block w-7 h-7 sm:w-9 sm:h-9 text-[#E8B4BC] fill-[#E8B4BC] align-middle ml-1 -mt-1"
+                                aria-hidden="true"></i>
+                        </h2>
+                        <p
+                            class="font-script text-2xl sm:text-3xl md:text-4xl sm:whitespace-nowrap text-[#F3D9CA] leading-snug drop-shadow-[0_2px_10px_rgba(32,16,30,0.75)]">
+                            The quiet little moments that start my day with you
+                        </p>
+                    </div>
+
+                    <!-- 7 Muted Daily Morning Routine Video Collages -->
+                    <div id="morning-routines-grid"
+                        class="grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-7 items-center justify-items-center max-w-3xl mx-auto py-2">
+                        <!-- Morning 1 -->
+                        <div class="polaroid-frame w-full max-w-[190px]"
+                            style="padding: 8px 8px 14px 8px; transform: rotate(-2deg);">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-morning-1"
+                                    src="https://drive.google.com/file/d/1wmDTZk8DgHgMS4rpUuqPLuT6QJKpq2eK/view?usp=sharing"
+                                    controls muted playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                        </div>
+
+                        <!-- Morning 2 -->
+                        <div class="polaroid-frame w-full max-w-[190px]"
+                            style="padding: 8px 8px 14px 8px; transform: rotate(2deg);">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-morning-2"
+                                    src="https://drive.google.com/file/d/1tWs9LE7LsM46P1pcflqma4U1L4wOvpqO/view?usp=sharing"
+                                    controls muted playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                        </div>
+
+                        <!-- Morning 3 -->
+                        <div class="polaroid-frame w-full max-w-[190px]"
+                            style="padding: 8px 8px 14px 8px; transform: rotate(-1.6deg);">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-morning-3"
+                                    src="https://drive.google.com/file/d/1gkA_tax3e1terWXgqryW8cjpBHZkgQ5V/view?usp=sharing"
+                                    controls muted playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                        </div>
+
+                        <!-- Morning 4 -->
+                        <div class="polaroid-frame w-full max-w-[190px]"
+                            style="padding: 8px 8px 14px 8px; transform: rotate(2.3deg);">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-morning-4"
+                                    src="https://drive.google.com/file/d/1YnLsi5fX0LG0kCjCapTNGKEJUjg4JCsU/view?usp=sharing"
+                                    controls muted playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                        </div>
+
+                        <!-- Morning 5 -->
+                        <div class="polaroid-frame w-full max-w-[190px]"
+                            style="padding: 8px 8px 14px 8px; transform: rotate(-2.2deg);">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-morning-5"
+                                    src="https://drive.google.com/file/d/1HiYCkL7NHqHPSo1ZL4smGBZnBnUuZ-nd/view?usp=sharing"
+                                    controls muted playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                        </div>
+
+                        <!-- Morning 6 -->
+                        <div class="polaroid-frame w-full max-w-[190px]"
+                            style="padding: 8px 8px 14px 8px; transform: rotate(1.8deg);">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-morning-6"
+                                    src="https://drive.google.com/file/d/1YeoQsJRRDWBRmjeiE9Os8SXsd3Sg0I97/view?usp=sharing"
+                                    controls muted playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                        </div>
+
+                        <!-- Morning 7 (Centered) -->
+                        <div class="polaroid-frame col-span-2 sm:col-span-1 sm:col-start-2 w-full max-w-[190px]"
+                            style="padding: 8px 8px 14px 8px; transform: rotate(-1.2deg);">
+                            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-[#20131E]">
+                                <video id="video-morning-7"
+                                    src="https://drive.google.com/file/d/1QHIMaoKrsSB5kTLEbz29g2ewOCZXN-tA/view?usp=sharing"
+                                    controls muted playsinline preload="metadata"
+                                    class="w-full h-full object-contain bg-[#20131E]"></video>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editable Warm Parchment Note Box -->
+                    <div class="parchment-note w-full max-w-2xl mx-auto rounded-xl p-5 sm:p-6">
+                        <label for="desc-morning-routines"
+                            class="block font-script text-2xl sm:text-3xl font-semibold text-[#5D3B58] mb-2">
+                            A note about my mornings
+                        </label>
+                        <textarea id="desc-morning-routines" rows="4"
+                            placeholder="Write something sweet about your daily morning routines..."
+                            class="w-full bg-transparent text-sm sm:text-base text-[#3B2435] placeholder-[#70496A]/55 focus:outline-none resize-y leading-relaxed">I really miss waking up to those videos you used to send me while getting ready every morning :)</textarea>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Romantic Section Divider -->
+            <div class="flex items-center justify-center gap-4 py-2" aria-hidden="true">
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-r from-transparent to-[#E6C7B2]/45"></div>
+                <i data-lucide="heart" class="w-4 h-4 text-[#F3D9CA] fill-[#F3D9CA]/35"></i>
+                <div class="h-px flex-1 max-w-[180px] bg-gradient-to-l from-transparent to-[#E6C7B2]/45"></div>
+            </div>
+
+            <!-- CLOSING NOTE: Ending of Website -->
+            <section id="ending-note" aria-label="Closing New Year Note" class="flex justify-center pt-2 pb-4">
+                <div class="envelope-card w-full max-w-2xl rounded-2xl p-7 sm:p-12 text-center">
+                    <div class="envelope-flap"></div>
+
+                    <div class="relative z-10 pt-10 space-y-6">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#362433]/65 border border-[#E6C7B2]/35 text-[11px] uppercase tracking-[0.22em] text-[#E6C7B2]">
+                            <i data-lucide="heart" class="w-3.5 h-3.5 text-[#E8B4BC] fill-[#E8B4BC]"></i>
+                            <span>One Last Note</span>
+                        </div>
+
+                        <h2 class="font-serif-display lining-nums text-3xl sm:text-5xl font-bold tracking-tight text-[#FAF3EE] leading-tight"
+                            style="font-feature-settings: 'lnum' 1;">
+                            Happy New Year 2027,<br>
+                            Thanmayee
+                        </h2>
+
+                        <div
+                            class="parchment-note rounded-xl p-6 sm:p-8 text-left space-y-4 text-sm sm:text-base text-[#3B2435] leading-relaxed">
+                            <p>
+                                If you've made it down to the end of this page, thank you for taking a few quiet minutes
+                                to look through it. I didn't make this to hold you back or change your mind—I just
+                                wanted to leave you with something honest and warm before the year turns.
+                            </p>
+                            <p>
+                                You made me feel things I'll always be grateful for, and you taught me a lot about love,
+                                patience, and what it means to truly care about someone. I'm genuinely sorry for the
+                                times I fell short, let you down, or hurt you along the way. You always deserved
+                                kindness, calm, and someone who showed up right for you.
+                            </p>
+                            <p>
+                                I respect your decision and your peace. Even when chapters end, the good they brought
+                                still stays real.
+                            </p>
+                            <p>
+                                I hope 2027 brings you the happiest days, big dreams come true, endless reasons to
+                                smile, and a life full of love and calm. Wherever the road takes you next, I'm genuinely
+                                rooting for your happiness.
+                            </p>
+                            <p>
+                                Take care of yourself, keep smiling the way you do, and chase every single dream waiting
+                                for you ahead.
+                            </p>
+                            <div class="pt-3 text-right">
+                                <p class="font-script text-2xl sm:text-3xl font-semibold text-[#5D3B58]">
+                                    With gratitude and the warmest wishes,
+                                </p>
+                                <p class="font-script text-xl sm:text-2xl text-[#70496A] mt-0.5">
+                                    Happy New Year 2027, Thanmayee ♥
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <p class="text-center text-xs tracking-wide text-[#F4E9E1]/40 -mt-10">I'll miss you :)</p>
+
+            <!-- Footer -->
+            <footer class="text-center pt-8 pb-6 border-t border-[#E6C7B2]/20 space-y-1.5">
+                <p class="font-script text-3xl text-[#F3D9CA]">Wishing you a bright &amp; happy 2027</p>
+                <p class="text-xs text-[#F4E9E1]/60">Thank you for the memories • Happy New Year 2027</p>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Fullscreen Lightbox Modal for Reading Love Letter Photos -->
+    <div id="letter-lightbox" role="dialog" aria-modal="true" aria-label="Love letter photo viewer"
+        onclick="closeLetterLightbox()"
+        class="hidden fixed inset-0 z-[100] bg-[#1A0E18]/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
+        <button type="button" onclick="closeLetterLightbox()" aria-label="Close viewer"
+            class="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-[#362433]/90 border border-[#E6C7B2]/45 text-[#FAF3EE] flex items-center justify-center text-2xl leading-none hover:bg-[#70496A] transition">
+            ×
+        </button>
+        <img id="letter-lightbox-img" src="" alt="Full-size love letter photo" onclick="event.stopPropagation()"
+            class="max-w-full max-h-[90vh] rounded-lg shadow-2xl border border-[#E6C7B2]/30 object-contain bg-[#F4E9E1]" />
+    </div>
+
+    <!-- ============================================================
+         JAVASCRIPT APPLICATION LOGIC
+         ============================================================ -->
+    <script>
+        // ============================================================
+        // CONFIGURATION CONSTANTS
+        // ============================================================
+        const UNLOCK_DATE = (() => {
+            const parsed = new Date('2027-01-01T00:00:00+05:30').getTime();
+            return Number.isNaN(parsed) ? Date.UTC(2026, 11, 31, 18, 30, 0) : parsed;
+        })();
+        const PREVIEW_PASSWORD = 'thanksforeverything';
+        const ADMIN_QUERY_PARAM = 'admin';
+
+        let isAdminOrPreview = false;
+        let countdownTimer = null;
+        let titleClickCount = 0;
+        let titleClickResetTimer = null;
+
+        // ============================================================
+        // STAGE MANAGEMENT & LIVE COUNTDOWN
+        // ============================================================
+        function padTwo(value) {
+            return String(Math.max(0, Math.floor(value))).padStart(2, '0');
+        }
+
+        function showStage(stageId) {
+            const stages = ['stage-countdown', 'stage-memories'];
+            stages.forEach(function (id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (id === stageId) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateCountdown() {
+            const now = Date.now();
+            const remaining = UNLOCK_DATE - now;
+
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+
+            if (remaining <= 0) {
+                if (daysEl) daysEl.textContent = '00';
+                if (hoursEl) hoursEl.textContent = '00';
+                if (minutesEl) minutesEl.textContent = '00';
+                if (secondsEl) secondsEl.textContent = '00';
+
+                if (countdownTimer !== null) {
+                    clearInterval(countdownTimer);
+                    countdownTimer = null;
+                }
+
+                if (!isAdminOrPreview) {
+                    const memoriesStage = document.getElementById('stage-memories');
+                    if (memoriesStage && memoriesStage.classList.contains('hidden')) {
+                        showStage('stage-memories');
+                        spawnHeartBurst(36);
+                    }
+                }
+                return;
+            }
+
+            const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((remaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+
+            if (daysEl) daysEl.textContent = padTwo(days);
+            if (hoursEl) hoursEl.textContent = padTwo(hours);
+            if (minutesEl) minutesEl.textContent = padTwo(minutes);
+            if (secondsEl) secondsEl.textContent = padTwo(seconds);
+        }
+
+        function startCountdown() {
+            if (countdownTimer !== null) {
+                clearInterval(countdownTimer);
+            }
+            updateCountdown();
+            countdownTimer = setInterval(updateCountdown, 1000);
+        }
+
+        // ============================================================
+        // UNLOCK PREVIEW, PASSCODE GATE & HIDDEN ADMIN ACCESS
+        // ============================================================
+        function triggerShake(element) {
+            if (!element) return;
+            element.classList.remove('shake');
+            void element.offsetWidth;
+            element.classList.add('shake');
+        }
+
+        function openAdminMemoriesView() {
+            isAdminOrPreview = true;
+            const adminBtn = document.getElementById('admin-return-btn');
+            if (adminBtn) adminBtn.classList.remove('hidden');
+            showStage('stage-memories');
+            spawnHeartBurst(20);
+        }
+
+        function returnToLockView() {
+            isAdminOrPreview = false;
+            pauseSongIfPlaying();
+            const adminBtn = document.getElementById('admin-return-btn');
+            if (adminBtn) adminBtn.classList.add('hidden');
+            showStage('stage-countdown');
+            updateCountdown();
+        }
+
+        function handlePreviewUnlock(event) {
+            event.preventDefault();
+            const input = document.getElementById('preview-password-input');
+            const err = document.getElementById('preview-password-error');
+            const form = document.getElementById('preview-unlock-form');
+            if (!input) return;
+
+            if (input.value === PREVIEW_PASSWORD) {
+                if (err) err.classList.add('hidden');
+                input.value = '';
+                openAdminMemoriesView();
+            } else {
+                if (err) err.classList.remove('hidden');
+                triggerShake(form);
+            }
+        }
+
+        function setupHiddenAdminTriggers() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get(ADMIN_QUERY_PARAM) === 'true') {
+                    openAdminMemoriesView();
+                }
+            } catch (e) {
+                if ((window.location.search || '').indexOf(ADMIN_QUERY_PARAM + '=true') !== -1) {
+                    openAdminMemoriesView();
+                }
+            }
+
+            const titleEl = document.getElementById('admin-title-trigger');
+            if (titleEl) {
+                titleEl.addEventListener('click', function () {
+                    titleClickCount += 1;
+                    if (titleClickResetTimer !== null) {
+                        clearTimeout(titleClickResetTimer);
+                    }
+                    if (titleClickCount >= 5) {
+                        titleClickCount = 0;
+                        openAdminMemoriesView();
+                        return;
+                    }
+                    titleClickResetTimer = setTimeout(function () {
+                        titleClickCount = 0;
+                    }, 2500);
+                });
+            }
+        }
+
+        // ============================================================
+        // VIDEO AUDIO GUARD (Seamless Sailor Song Background)
+        // ============================================================
+        function hasPlayingUnmutedVideo() {
+            const allVideos = document.querySelectorAll('#stage-memories video');
+            return Array.from(allVideos).some(function (v) {
+                return !v.paused && !v.ended && !v.muted && v.volume > 0;
+            });
+        }
+
+        function pauseSongForVideo() {
+            const audio = document.getElementById('bg-music');
+            if (audio && !audio.paused) {
+                resumeSongAfterVideo = true;
+                audio.pause();
+                setSongPlayingUI(false);
+            }
+        }
+
+        function maybeResumeSongAfterVideo() {
+            setTimeout(function () {
+                if (!resumeSongAfterVideo || hasPlayingUnmutedVideo()) return;
+                const audio = document.getElementById('bg-music');
+                if (!audio) return;
+                const memoriesStage = document.getElementById('stage-memories');
+                if (memoriesStage && memoriesStage.classList.contains('hidden')) {
+                    resumeSongAfterVideo = false;
+                    return;
+                }
+                resumeSongAfterVideo = false;
+                if (audio.paused) {
+                    const playPromise = audio.play();
+                    if (playPromise && typeof playPromise.then === 'function') {
+                        playPromise.then(function () {
+                            setSongPlayingUI(true);
+                        }).catch(function () {
+                            setSongPlayingUI(false);
+                        });
+                    } else {
+                        setSongPlayingUI(true);
+                    }
+                }
+            }, 60);
+        }
+
+        function bindFestVideoAudioGuard(videoEl) {
+            if (!videoEl || videoEl.dataset.audioGuardBound === '1') return;
+            videoEl.dataset.audioGuardBound = '1';
+
+            videoEl.addEventListener('play', function () {
+                const allVideos = document.querySelectorAll('#stage-memories video');
+                allVideos.forEach(function (other) {
+                    if (other !== videoEl && !other.paused) {
+                        other.pause();
+                    }
+                });
+                if (!videoEl.muted && videoEl.volume > 0) {
+                    pauseSongForVideo();
+                }
+            });
+
+            videoEl.addEventListener('pause', maybeResumeSongAfterVideo);
+            videoEl.addEventListener('ended', maybeResumeSongAfterVideo);
+
+            videoEl.addEventListener('volumechange', function () {
+                if (videoEl.paused) return;
+                if (!videoEl.muted && videoEl.volume > 0) {
+                    pauseSongForVideo();
+                } else {
+                    maybeResumeSongAfterVideo();
+                }
+            });
+        }
+
+        function setupFestVideos() {
+            const allVideos = document.querySelectorAll('#stage-memories video');
+            allVideos.forEach(function (video) {
+                if (video.hasAttribute('muted')) {
+                    video.muted = true;
+                    video.defaultMuted = true;
+                    video.volume = 0;
+                } else {
+                    video.muted = false;
+                    video.defaultMuted = false;
+                    video.volume = 1;
+                }
+                bindFestVideoAudioGuard(video);
+            });
+        }
+
+        // ============================================================
+        // FULLSCREEN PHOTO VIEWER (LIGHTBOX)
+        // ============================================================
+        function openLetterLightbox(imgEl) {
+            if (!imgEl || !imgEl.getAttribute('src')) return;
+            const modal = document.getElementById('letter-lightbox');
+            const modalImg = document.getElementById('letter-lightbox-img');
+            if (!modal || !modalImg) return;
+            modalImg.src = imgEl.src;
+            modal.classList.remove('hidden');
+        }
+
+        function closeLetterLightbox() {
+            const modal = document.getElementById('letter-lightbox');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        // ============================================================
+        // INTERACTIVE GRADUATION GIFT UNWRAP
+        // ============================================================
+        function spawnGiftConfetti(originX, originY, count) {
+            const colors = ['#F3D9CA', '#E6C7B2', '#E8B4BC', '#FAF3EE', '#E87C98', '#C9A089'];
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'gift-confetti';
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 90 + Math.random() * 240;
+                const dx = Math.cos(angle) * dist;
+                const dy = Math.sin(angle) * dist - 90 + Math.random() * 140;
+                piece.style.left = originX + 'px';
+                piece.style.top = originY + 'px';
+                piece.style.background = colors[i % colors.length];
+                piece.style.borderRadius = (i % 3 === 0) ? '999px' : '2px';
+                piece.style.setProperty('--dx', dx.toFixed(1) + 'px');
+                piece.style.setProperty('--dy', dy.toFixed(1) + 'px');
+                piece.style.setProperty('--rot', ((Math.random() - 0.5) * 720).toFixed(0) + 'deg');
+                document.body.appendChild(piece);
+                setTimeout(function () {
+                    piece.remove();
+                }, 1950);
+            }
+        }
+
+        function unwrapGraduationGift(event) {
+            const box = document.getElementById('graduation-gift-box');
+            const content = document.getElementById('graduation-gift-content');
+            if (!box || !content || box.classList.contains('is-unwrapping')) return;
+
+            const rect = box.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+
+            box.classList.add('is-unwrapping');
+            spawnGiftConfetti(cx, cy, 48);
+            spawnHeartBurst(36);
+
+            setTimeout(function () {
+                box.classList.add('hidden');
+                box.classList.remove('is-unwrapping');
+                content.classList.remove('hidden', 'gift-revealed');
+                void content.offsetWidth;
+                content.classList.add('gift-revealed');
+            }, 460);
+        }
+
+        function rewrapGraduationGift() {
+            const box = document.getElementById('graduation-gift-box');
+            const content = document.getElementById('graduation-gift-content');
+            if (!box || !content) return;
+            content.classList.add('hidden');
+            content.classList.remove('gift-revealed');
+            box.classList.remove('hidden', 'is-unwrapping');
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeLetterLightbox();
+            }
+        });
+
+        // ============================================================
+        // FLOATING TRANSLUCENT BLUSH HEARTS CANVAS
+        // ============================================================
+        const heartsCanvas = document.getElementById('hearts-canvas');
+        const heartsCtx = heartsCanvas ? heartsCanvas.getContext('2d') : null;
+        const heartParticles = [];
+
+        function resizeHeartsCanvas() {
+            if (!heartsCanvas) return;
+            heartsCanvas.width = window.innerWidth;
+            heartsCanvas.height = window.innerHeight;
+        }
+
+        function createHeartParticle(isBurst) {
+            const width = heartsCanvas ? heartsCanvas.width : window.innerWidth;
+            const height = heartsCanvas ? heartsCanvas.height : window.innerHeight;
+            return {
+                x: isBurst ? width * 0.5 + (Math.random() - 0.5) * 180 : Math.random() * width,
+                y: isBurst ? height * 0.55 : height + 24,
+                size: 8 + Math.random() * 14,
+                speedY: isBurst ? -(1.4 + Math.random() * 2.1) : -(0.4 + Math.random() * 0.75),
+                speedX: (Math.random() - 0.5) * (isBurst ? 2.4 : 0.45),
+                alpha: isBurst ? 0.72 : 0.14 + Math.random() * 0.24,
+                phase: Math.random() * Math.PI * 2,
+                isBurst: Boolean(isBurst)
+            };
+        }
+
+        function spawnHeartBurst(count) {
+            for (let i = 0; i < count; i++) {
+                heartParticles.push(createHeartParticle(true));
+            }
+        }
+
+        function drawHeart(ctx, x, y, size, alpha) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(size / 20, size / 20);
+            ctx.globalAlpha = Math.max(0, alpha);
+            ctx.fillStyle = '#E8B4BC';
+            ctx.beginPath();
+            ctx.moveTo(0, 6);
+            ctx.bezierCurveTo(0, 0, -10, -4, -10, 4);
+            ctx.bezierCurveTo(-10, 11, 0, 15, 0, 19);
+            ctx.bezierCurveTo(0, 15, 10, 11, 10, 4);
+            ctx.bezierCurveTo(10, -4, 0, 0, 0, 6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animateHearts() {
+            if (!heartsCtx || !heartsCanvas) return;
+            heartsCtx.clearRect(0, 0, heartsCanvas.width, heartsCanvas.height);
+
+            if (heartParticles.length < 24 && Math.random() < 0.08) {
+                heartParticles.push(createHeartParticle(false));
+            }
+
+            for (let i = heartParticles.length - 1; i >= 0; i--) {
+                const p = heartParticles[i];
+                p.phase += 0.018;
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.phase) * 0.22;
+                if (p.isBurst) p.alpha -= 0.008;
+
+                drawHeart(heartsCtx, p.x, p.y, p.size, p.alpha);
+
+                if (p.y < -40 || p.alpha <= 0) {
+                    heartParticles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateHearts);
+        }
+
+        // ============================================================
+        // OUR SONG AUDIO PLAYER
+        // ============================================================
+        let songCustomObjectUrl = null;
+        let resumeSongAfterVideo = false;
+
+        function formatSongTime(seconds) {
+            if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return mins + ':' + String(secs).padStart(2, '0');
+        }
+
+        function setSongPlayingUI(isPlaying) {
+            const card = document.getElementById('song-player-card');
+            const btn = document.getElementById('song-play-btn');
+            const playIcon = document.getElementById('song-icon-play');
+            const pauseIcon = document.getElementById('song-icon-pause');
+            if (card) card.classList.toggle('is-playing', isPlaying);
+            if (btn) btn.setAttribute('aria-label', isPlaying ? 'Pause Sailor Song by Gigi Perez' : 'Play Sailor Song by Gigi Perez');
+            if (playIcon) playIcon.classList.toggle('hidden', isPlaying);
+            if (pauseIcon) pauseIcon.classList.toggle('hidden', !isPlaying);
+        }
+
+        function showSongMissingHint(show) {
+            const hint = document.getElementById('song-missing-hint');
+            if (hint) hint.classList.toggle('hidden', !show);
+        }
+
+        function toggleSongPlayback() {
+            const audio = document.getElementById('bg-music');
+            if (!audio) return;
+            resumeSongAfterVideo = false;
+
+            if (audio.paused) {
+                const playPromise = audio.play();
+                if (playPromise && typeof playPromise.then === 'function') {
+                    playPromise.then(function () {
+                        showSongMissingHint(false);
+                        setSongPlayingUI(true);
+                        spawnHeartBurst(12);
+                    }).catch(function () {
+                        showSongMissingHint(true);
+                        setSongPlayingUI(false);
+                    });
+                } else {
+                    setSongPlayingUI(true);
+                }
+            } else {
+                audio.pause();
+                setSongPlayingUI(false);
+            }
+        }
+
+        function pauseSongIfPlaying() {
+            resumeSongAfterVideo = false;
+            const audio = document.getElementById('bg-music');
+            if (audio && !audio.paused) {
+                audio.pause();
+            }
+            setSongPlayingUI(false);
+        }
+
+        function handleSongFileSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const audio = document.getElementById('bg-music');
+            if (!audio) return;
+
+            if (songCustomObjectUrl) {
+                URL.revokeObjectURL(songCustomObjectUrl);
+            }
+            songCustomObjectUrl = URL.createObjectURL(file);
+            audio.src = songCustomObjectUrl;
+            audio.load();
+            showSongMissingHint(false);
+
+            const playPromise = audio.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(function () {
+                    setSongPlayingUI(true);
+                    spawnHeartBurst(14);
+                }).catch(function () {
+                    setSongPlayingUI(false);
+                });
+            }
+        }
+
+        function setupSongPlayer() {
+            const audio = document.getElementById('bg-music');
+            const progress = document.getElementById('song-progress');
+            const currentEl = document.getElementById('song-current-time');
+            const durationEl = document.getElementById('song-duration');
+            if (!audio) return;
+
+            audio.addEventListener('loadedmetadata', function () {
+                showSongMissingHint(false);
+                if (durationEl) durationEl.textContent = formatSongTime(audio.duration);
+                if (progress && Number.isFinite(audio.duration)) {
+                    progress.max = String(audio.duration);
+                }
+            });
+
+            audio.addEventListener('timeupdate', function () {
+                if (currentEl) currentEl.textContent = formatSongTime(audio.currentTime);
+                if (progress && Number.isFinite(audio.duration) && audio.duration > 0) {
+                    progress.value = String(audio.currentTime);
+                }
+            });
+
+            audio.addEventListener('play', function () {
+                setSongPlayingUI(true);
+            });
+
+            audio.addEventListener('pause', function () {
+                setSongPlayingUI(false);
+            });
+
+            audio.addEventListener('error', function () {
+                showSongMissingHint(true);
+                setSongPlayingUI(false);
+            });
+
+            if (progress) {
+                progress.addEventListener('input', function () {
+                    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                        audio.currentTime = Number(progress.value);
+                    }
+                });
+            }
+        }
+
+        // ============================================================
+        // INITIALIZATION
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function () {
+            resizeHeartsCanvas();
+            window.addEventListener('resize', resizeHeartsCanvas);
+
+            for (let i = 0; i < 16; i++) {
+                const h = createHeartParticle(false);
+                h.y = Math.random() * window.innerHeight;
+                heartParticles.push(h);
+            }
+            animateHearts();
+
+            if (window.lucide) window.lucide.createIcons();
+
+            setupHiddenAdminTriggers();
+            setupSongPlayer();
+            setupFestVideos();
+            startCountdown();
+        });
+    </script>
+</body>
+
+</html>
